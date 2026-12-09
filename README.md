@@ -1,8 +1,8 @@
-# Vaduz Spec Hub
+# SpecPilot
 
 **Enter product specifications once, deliver them in every retailer's format.**
 
-Spec Hub is a prototype web app by team Vaduz (TUM / UnternehmerTUM Startup Launchpad). It helps quality managers at food manufacturers who today re-type the same product data into every retailer's own specification portal or template.
+SpecPilot is a prototype web app by team Vaduz (TUM / UnternehmerTUM Startup Launchpad). It helps quality managers at food manufacturers who today re-type the same product data into every retailer's own specification portal or template.
 
 ![Product list](screenshots/products.png)
 
@@ -33,7 +33,7 @@ The app starts with fictional sample data. All data is stored only in your brows
 
 - This is a prototype for a university course, not a production system.
 - Retailers A–D, the company "Muster Fischfeinkost GmbH" and all product data are **fictional samples**. Real retailer formats are the next step.
-- There is no connection to real retailer portals or data pools: Spec Hub creates the files and copy templates, uploading them is done by the user.
+- There is no connection to real retailer portals or data pools: SpecPilot creates the files and copy templates, uploading them is done by the user.
 - The user interface is in German, as the first target group is German food manufacturers.
 
 ## Background
@@ -46,4 +46,4 @@ Includes [SheetJS Community Edition](https://sheetjs.com) 0.18.5 (Apache License
 
 ---
 
-**Deutsch, kurz:** Spec Hub speichert Produktspezifikationen einmal und füllt daraus automatisch die Formate verschiedener Händler (Portal, Excel, Datenpool). `index.html` herunterladen und im Browser öffnen, keine Installation nötig. Alle Daten sind fiktive Beispieldaten und bleiben im Browser.
+**Deutsch, kurz:** SpecPilot speichert Produktspezifikationen einmal und füllt daraus automatisch die Formate verschiedener Händler (Portal, Excel, Datenpool). `index.html` herunterladen und im Browser öffnen, keine Installation nötig. Alle Daten sind fiktive Beispieldaten und bleiben im Browser.

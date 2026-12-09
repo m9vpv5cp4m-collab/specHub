@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaduz Spec Hub</title>
+<title>SpecPilot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ main{max-width:1180px;margin:0 auto;padding:24px max(3vw,16px) 64px}
 .banner{background:var(--ambbg);color:var(--amb);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:14px}
 </style>
 <header class="top"><div class="topin">
-<a class="brand" href="#produkte"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="currentColor" style="color:var(--teal)"/><path d="M8 10h12M8 14h12M8 18h7" stroke="var(--on)" stroke-width="2" stroke-linecap="round"/></svg>Spec Hub</a>
+<a class="brand" href="#produkte"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="currentColor" style="color:var(--teal)"/><path d="M8 10h12M8 14h12M8 18h7" stroke="var(--on)" stroke-width="2" stroke-linecap="round"/></svg>SpecPilot</a>
 <nav class="tabs" aria-label="Bereiche"><a href="#produkte" data-tab="produkte">Produkte</a><a href="#spezifikationen" data-tab="spezifikationen">Spezifikationen</a><a href="#formate" data-tab="formate">Händlerformate</a></nav>
 <span class="note" style="margin-left:auto">Lokale Version · Beispieldaten</span>
 </div></header>
@@ -103,7 +103,7 @@ tr.need td{background:var(--ambbg)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:30;padding:16px}
 .dlg .card{max-width:440px;width:100%;padding:20px}
 </style>
-<main id="app"><p class="note">Spec Hub wird geladen …</p></main>
+<main id="app"><p class="note">SpecPilot wird geladen …</p></main>
 <div id="toast" class="toast" hidden></div>
 <div id="dlg"></div>
 <script>/* SheetJS Community Edition 0.18.5, Apache-2.0 License */
@@ -215,7 +215,7 @@ function vProducts(){
   if(!S.loaded) body=`<div class="card empty"><p>${S.stale?'Die gespeicherten Daten sind noch nicht erreichbar. Bitte einen Moment warten.':'Daten werden geladen …'}</p></div>`;
   else if(!ps.length) body=`<div class="card empty"><h2>Noch keine Produkte</h2><p>Lege ein Produkt an, importiere eine bestehende Excel-Spezifikation oder starte mit dem Musterprodukt (Räucherlachs, fiktive Werte).</p><div class="row" style="justify-content:center"><button class="btn q" data-a="sample" ${S.canWrite?'':'disabled'}>Musterprodukt anlegen</button><button class="btn p" data-a="newProd" ${S.canWrite?'':'disabled'}>Neues Produkt</button></div></div>`;
   else body=`<div class="card scroll"><table class="stack"><thead><tr><th>Produkt</th><th>GTIN</th><th>Stammdaten</th><th>Spezifikationen</th><th></th></tr></thead><tbody>${ps.map(([id,p])=>{const c=complete(p),n=sp.filter(s=>s.productId===id).length;return `<tr><td data-l="Produkt"><button class="link" data-a="editProd" data-id="${esc(id)}">${esc(pName(p))}</button><div class="note">${esc(val(p,'net_qty'))}</div></td><td data-l="GTIN">${esc(val(p,'gtin'))}</td><td data-l="Stammdaten"><span class="bar"><i style="width:${c}%"></i></span>${c}%</td><td data-l="Spezifikationen">${n}</td><td data-l="" class="n"><button class="btn s p" data-a="newSpec" data-id="${esc(id)}" ${S.canWrite?'':'disabled'}>Spezifikation erstellen</button></td></tr>`}).join('')}</tbody></table></div>`;
-  return `<div class="head"><div><h1>Produkte</h1><p>Stammdaten einmal pflegen – Spec Hub füllt daraus jedes Händlerformat.</p></div>${acts}</div>${stats}${body}`;
+  return `<div class="head"><div><h1>Produkte</h1><p>Stammdaten einmal pflegen – SpecPilot füllt daraus jedes Händlerformat.</p></div>${acts}</div>${stats}${body}`;
 }
 
 function vEdit(){
@@ -272,7 +272,7 @@ function vSpec(){
 }
 
 function vFormats(){
-  return `<div class="head"><div><h1>Händlerformate</h1><p>So ordnet Spec Hub die Stammdaten den Feldern jedes Händlers zu. Händler A–D sind fiktive Musterformate.</p></div></div><div class="card pad" style="margin-bottom:16px"><h2 style="font-size:17px;margin-bottom:6px">Daten dieser lokalen Version</h2><p class="note" style="margin:0 0 12px">Alles wird nur in diesem Browser auf diesem PC gespeichert. Sichere deine Daten als Datei, um sie auf einen anderen PC mitzunehmen.</p><div class="row"><button class="btn q" data-a="backup">Sicherung herunterladen</button><label class="btn">Sicherung laden<input type="file" accept=".json" id="restore" hidden></label><button class="btn d" data-a="askReset">Auf Beispieldaten zurücksetzen</button></div></div>${FORMATS.map(f=>`<details class="card" style="margin-bottom:12px"><summary class="pad" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><b style="font-size:16px">${esc(f.name)}</b><span class="chip ${f.channel==='pool'?'info':f.channel==='excel'?'grey':'ok'}">${esc(f.ch)}</span><span class="note">${f.fields.length} Felder · ${f.fields.filter(x=>x.src[0].startsWith('x:')).length} händlerspezifisch</span></summary><div class="scroll"><table class="stack"><thead><tr><th>Feld beim Händler</th><th>Quelle in Spec Hub</th></tr></thead><tbody>${f.fields.map(x=>`<tr><td data-l="Händlerfeld">${esc(x.label)}</td><td data-l="Quelle">${esc(x.src.map(s=>s.startsWith('x:')?X[s.slice(2)][0]+' (je Händler)':FK[s].l).join(' + '))}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}`;
+  return `<div class="head"><div><h1>Händlerformate</h1><p>So ordnet SpecPilot die Stammdaten den Feldern jedes Händlers zu. Händler A–D sind fiktive Musterformate.</p></div></div><div class="card pad" style="margin-bottom:16px"><h2 style="font-size:17px;margin-bottom:6px">Daten dieser lokalen Version</h2><p class="note" style="margin:0 0 12px">Alles wird nur in diesem Browser auf diesem PC gespeichert. Sichere deine Daten als Datei, um sie auf einen anderen PC mitzunehmen.</p><div class="row"><button class="btn q" data-a="backup">Sicherung herunterladen</button><label class="btn">Sicherung laden<input type="file" accept=".json" id="restore" hidden></label><button class="btn d" data-a="askReset">Auf Beispieldaten zurücksetzen</button></div></div>${FORMATS.map(f=>`<details class="card" style="margin-bottom:12px"><summary class="pad" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><b style="font-size:16px">${esc(f.name)}</b><span class="chip ${f.channel==='pool'?'info':f.channel==='excel'?'grey':'ok'}">${esc(f.ch)}</span><span class="note">${f.fields.length} Felder · ${f.fields.filter(x=>x.src[0].startsWith('x:')).length} händlerspezifisch</span></summary><div class="scroll"><table class="stack"><thead><tr><th>Feld beim Händler</th><th>Quelle in SpecPilot</th></tr></thead><tbody>${f.fields.map(x=>`<tr><td data-l="Händlerfeld">${esc(x.label)}</td><td data-l="Quelle">${esc(x.src.map(s=>s.startsWith('x:')?X[s.slice(2)][0]+' (je Händler)':FK[s].l).join(' + '))}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}`;
 }
 
 function render(){
@@ -314,7 +314,7 @@ async function save(filename,data){
   const url=URL.createObjectURL(new Blob([data]));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Download gestartet.')
 }
 const fileBase=s=>(s.productName+' '+FM[s.retailerId].name).replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,'_');
-const poolJson=s=>JSON.stringify({standard:'GDSN-angelehnt (vereinfachtes Muster)',recipient:FM[s.retailerId].name,tradeItem:Object.fromEntries(s.rows.map(r=>[r.label,r.value])),approvedAt:new Date(s.confirmedAt).toISOString(),source:'Spec Hub'},null,2);
+const poolJson=s=>JSON.stringify({standard:'GDSN-angelehnt (vereinfachtes Muster)',recipient:FM[s.retailerId].name,tradeItem:Object.fromEntries(s.rows.map(r=>[r.label,r.value])),approvedAt:new Date(s.confirmedAt).toISOString(),source:'SpecPilot'},null,2);
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopiert.')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Kopiert.')}catch(_){toast('Kopieren nicht möglich.')}ta.remove()}}
 
 /* ---------- actions ---------- */
@@ -368,7 +368,7 @@ document.addEventListener('click',async e=>{
     if(a==='changes'&&!c){toast('Bitte einen Kommentar eingeben.');$('#rc')?.focus();return}
     const upd=a==='markSent'?{status:'sent',sentAt:Date.now(),comment:''}:a==='accept'?{status:'accepted',answeredAt:Date.now()}:{status:'changes',answeredAt:Date.now(),comment:c};
     await put('specs',v.id,{...s,...upd});toast(a==='markSent'?'Als gesendet markiert.':a==='accept'?'Vom Händler akzeptiert (Simulation).':'Änderung angefordert (Simulation).')}
-  else if(a==='backup'){save('SpecHub_Sicherung_'+new Date().toLocaleDateString('de-DE').replace(/\./g,'-')+'.json',JSON.stringify({app:'Vaduz Spec Hub',v:1,products:S.products,specs:S.specs,extras:S.extras},null,2))}
+  else if(a==='backup'){save('SpecPilot_Sicherung_'+new Date().toLocaleDateString('de-DE').replace(/\./g,'-')+'.json',JSON.stringify({app:'SpecPilot',v:1,products:S.products,specs:S.specs,extras:S.extras},null,2))}
   else if(a==='askReset'){dialog('Alle Daten löschen und die Beispieldaten wiederherstellen?',()=>{seed();render();toast('Beispieldaten wiederhergestellt.')},'Zurücksetzen')}
   else if(a==='askDelSpec'){dialog('Diese Spezifikation löschen?',async()=>{await del('specs',v.id);S.view=null;render()},'Löschen')}
 });
